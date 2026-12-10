@@ -1,11 +1,23 @@
 class Solution {
     public int removeDuplicates(int[] nums) {
-        int i=0;
-        for(int n:nums){
-            if(i<2 || n!=nums[i-2]){
-                nums[i++]=n;
+
+        int index = 1;
+        int occurance = 1;
+
+        for(int i=1; i < nums.length; i++){
+            if (nums[i] == nums[i-1]){
+                occurance++;
+            }else{
+                occurance = 1;
             }
-        }
-        return i;
+
+            if (occurance <= 2){
+                nums[index] = nums[i];
+                index++;
+            }
+        }  
+
+        return index;
+    
     }
 }
