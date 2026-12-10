@@ -1,7 +1,9 @@
 class Solution {
     public void merge(int[] nums1, int m, int[] nums2, int n) {
-        for (int j = 0, i = m; j < n; i++,j++) {
-            nums1[i] = nums2[j];
+        int j=m;
+        for (int i = 0; i < n; i++) {
+            nums1[j] = nums2[i];
+            j++;
         }
         Arrays.sort(nums1);
     }
